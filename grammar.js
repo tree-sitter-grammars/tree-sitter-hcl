@@ -6,6 +6,6 @@
 /// <reference types="tree-sitter-cli/dsl" />
 // @ts-check
 
-const make_grammar = require('./make_grammar');
+import make_grammar from './make_grammar.js';
 
-module.exports = make_grammar('hcl');
+export default make_grammar('hcl');
