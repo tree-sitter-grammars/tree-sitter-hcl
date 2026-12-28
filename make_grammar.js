@@ -2,7 +2,7 @@
 // @ts-check
 
 /** @param {string} dialect */
-module.exports = function make_grammar(dialect) {
+export default function make_grammar(dialect) {
   const PREC = {
     // unary negation should not pull expressions apart
     expr: 8,

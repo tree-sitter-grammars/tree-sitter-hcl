@@ -2,6 +2,7 @@
   "name": "@tree-sitter-grammars/tree-sitter-hcl",
   "version": "1.2.0",
   "description": "HCL and terraform grammar for tree-sitter",
+  "type": "module",
   "repository": "https://github.com/tree-sitter-grammars/tree-sitter-hcl",
   "license": "Apache-2.0",
   "main": "bindings/node",
@@ -25,12 +26,13 @@
     "*.wasm"
   ],
   "dependencies": {
-    "node-addon-api": "^8.3.1",
+    "node-addon-api": "^8.5.0",
     "node-gyp-build": "^4.8.4"
   },
   "devDependencies": {
     "prebuildify": "^6.0.1",
-    "tree-sitter-cli": "^0.25.6"
+    "tree-sitter": "^0.25.0",
+    "tree-sitter-cli": "^0.27.3"
   },
   "peerDependencies": {
     "tree-sitter": "^0.25.0"
