@@ -1,15 +1,25 @@
-name: fuzz
+name: Fuzz parsers
 
 on:
   push:
     branches: [main]
     paths:
+      - grammar.js
+      - make_grammar.js
       - src/scanner.c
+      - dialects/*/grammar.js
       - dialects/*/src/scanner.c
   pull_request:
     paths:
+      - grammar.js
+      - make_grammar.js
       - src/scanner.c
+      - dialects/*/grammar.js
       - dialects/*/src/scanner.c
+
+concurrency:
+  group: ${{github.workflow}}-${{github.ref}}
+  cancel-in-progress: true
 
 jobs:
   fuzz:
@@ -20,8 +30,9 @@ jobs:
       matrix:
         directory: [".", "dialects/terraform"]
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Set up repository
+        uses: actions/checkout@v7
+
       - name: Run fuzzer
         uses: tree-sitter/fuzz-action@v4
         with:
