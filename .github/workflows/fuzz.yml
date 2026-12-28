@@ -9,6 +9,9 @@ on:
       - src/scanner.c
       - dialects/*/grammar.js
       - dialects/*/src/scanner.c
+      - src/*.h
+      - dialects/*/src/*.h
+      - .github/workflows/fuzz.yml
   pull_request:
     paths:
       - grammar.js
@@ -16,6 +19,10 @@ on:
       - src/scanner.c
       - dialects/*/grammar.js
       - dialects/*/src/scanner.c
+      - src/*.h
+      - dialects/*/src/*.h
+      - .github/workflows/fuzz.yml
+  workflow_dispatch:
 
 concurrency:
   group: ${{github.workflow}}-${{github.ref}}
