@@ -93,10 +93,10 @@ typedef enum ContextType {
 typedef struct {
     uint32_t cap;
     uint32_t len;
-    char *data;
+    int32_t *data;
 } String;
 
-static String string_new() { return (String){.cap = 16, .len = 0, .data = calloc(1, sizeof(char) * 17)}; }
+static String string_new() { return (String){.cap = 16, .len = 0, .data = calloc(17, sizeof(int32_t))}; }
 
 typedef struct {
     ContextType type;
@@ -131,7 +131,7 @@ static unsigned serialize(Scanner *scanner, char *buf) {
         // type byte is written.
         unsigned context_size = 1;
         if (context->type == HEREDOC_TEMPLATE) {
-            context_size += sizeof(uint32_t) + context->heredoc_identifier.len;
+            context_size += sizeof(uint32_t) + context->heredoc_identifier.len * sizeof(int32_t);
         }
         if (size + context_size >= TREE_SITTER_SERIALIZATION_BUFFER_SIZE) {
             return 0;
@@ -140,8 +140,8 @@ static unsigned serialize(Scanner *scanner, char *buf) {
         if (context->type == HEREDOC_TEMPLATE) {
             memcpy(&buf[size], &(context->heredoc_identifier.len), sizeof(uint32_t));
             size += sizeof(uint32_t);
-            memcpy(&buf[size], context->heredoc_identifier.data, context->heredoc_identifier.len);
-            size += context->heredoc_identifier.len;
+            memcpy(&buf[size], context->heredoc_identifier.data, context->heredoc_identifier.len * sizeof(int32_t));
+            size += context->heredoc_identifier.len * sizeof(int32_t);
         }
     }
     return size;
@@ -171,9 +171,9 @@ static void deserialize(Scanner *scanner, const char *buffer, unsigned length) {
             size += sizeof(uint32_t);
             if (heredoc_identifier_size > 0) {
                 STRING_GROW(ctx.heredoc_identifier, heredoc_identifier_size);
-                memcpy(ctx.heredoc_identifier.data, buffer + size, heredoc_identifier_size);
+                memcpy(ctx.heredoc_identifier.data, buffer + size, heredoc_identifier_size * sizeof(int32_t));
                 ctx.heredoc_identifier.len = heredoc_identifier_size;
-                size += heredoc_identifier_size;
+                size += heredoc_identifier_size * sizeof(int32_t);
             }
         }
         VEC_PUSH(scanner->context_stack, ctx);
@@ -314,7 +314,8 @@ static bool scan(Scanner *scanner, TSLexer *lexer, const bool *valid_symbols) {
     if (valid_symbols[HEREDOC_IDENTIFIER] && !in_heredoc_context(scanner)) {
         String identifier = string_new();
         // TODO: check that this is a valid identifier
-        while (iswalnum(lexer->lookahead) || lexer->lookahead == '_' || lexer->lookahead == '-') {
+        while (iswalnum(lexer->lookahead) || lexer->lookahead == '_' || lexer->lookahead == '-' ||
+               lexer->lookahead > 0x7F) {
             STRING_PUSH(identifier, lexer->lookahead);
             advance(lexer);
         }
