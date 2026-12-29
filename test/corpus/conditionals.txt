@@ -76,25 +76,25 @@ foo =  true ? false : true  ? "yes" : "no"
       (expression
         (conditional
           (expression
+            (literal_value
+              (bool_lit)))
+          (expression
+            (literal_value
+              (bool_lit)))
+          (expression
             (conditional
               (expression
                 (literal_value
                   (bool_lit)))
               (expression
                 (literal_value
-                  (bool_lit)))
+                  (string_lit
+                    (quoted_template_start)
+                    (template_literal)
+                    (quoted_template_end))))
               (expression
                 (literal_value
-                  (bool_lit)))))
-          (expression
-            (literal_value
-              (string_lit
-                (quoted_template_start)
-                (template_literal)
-                (quoted_template_end))))
-          (expression
-            (literal_value
-              (string_lit
-                (quoted_template_start)
-                (template_literal)
-                (quoted_template_end)))))))))
+                  (string_lit
+                    (quoted_template_start)
+                    (template_literal)
+                    (quoted_template_end)))))))))))
