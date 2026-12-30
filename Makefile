@@ -1,6 +1,6 @@
 LANGUAGE_NAME := tree-sitter-hcl
 HOMEPAGE_URL := https://github.com/tree-sitter-grammars/tree-sitter-hcl
-VERSION := 1.2.0
+VERSION := 2.0.0
 DESCRIPTION := HCL and terraform grammar for tree-sitter
 
 # repository

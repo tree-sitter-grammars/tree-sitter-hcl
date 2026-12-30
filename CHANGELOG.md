@@ -1,11 +1,22 @@
 # Changelog
 
-## Unreleased
+## 2.0.0 - 2026-12-30
+
+breaking:
+* the Node.js binding is now an ES module
+
+feat:
+* add queries from `nvim-treesitter`
+* support the `.tofu` file extension
 
 fix:
 * remove host-dependent `CHAR_MAX` bounds from scanner serialization so long heredoc identifiers parse the same on signed- and unsigned-char targets (#78)
 * compact scanner serialization: one byte per context instead of eight, so deeply nested templates retain ~8x less memory per external token and reach the serialization buffer limit much later (#77)
 * support non-ASCII heredoc identifiers (#80)
+
+housekeeping:
+* regenerate with tree-sitter-cli 0.27.3
+* update bindings
 
 ## 1.2.0 - 2025-06-15
 
