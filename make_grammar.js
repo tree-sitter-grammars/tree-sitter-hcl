@@ -214,7 +214,7 @@ export default function make_grammar(dialect) {
       ellipsis: ($) => token("..."),
 
       conditional: ($) =>
-        prec.left(seq($.expression, "?", $.expression, ":", $.expression)),
+        prec.right(seq($.expression, "?", $.expression, ":", $.expression)),
 
       operation: ($) => choice($.unary_operation, $.binary_operation),
 
